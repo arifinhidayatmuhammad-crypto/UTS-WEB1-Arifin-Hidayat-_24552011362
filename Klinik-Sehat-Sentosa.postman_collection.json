@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "UTS WEB 1 - Klinik Sehat Sentosa CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "PHP MySQL CRUD API. Jalankan XAMPP dan import database terlebih dahulu."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/UTS-WEB1-Klinik-PHP-Arifin-Hidayat/project2-api/api.php"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET doctors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors"
+        }
+      }
+    },
+    {
+      "name": "GET doctors by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors&id=1"
+        }
+      }
+    },
+    {
+      "name": "POST doctors",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"dr. Contoh\",\n  \"specialty\": \"Dokter Umum\",\n  \"schedule\": \"Senin-Jumat 09.00-13.00\",\n  \"room\": \"Ruang 4\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PUT doctors ID 4",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors&id=4"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"dr. Contoh Baru\",\n  \"specialty\": \"Dokter Umum\",\n  \"schedule\": \"Senin-Jumat 10.00-14.00\",\n  \"room\": \"Ruang 5\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH doctors ID 4",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors&id=4"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schedule\": \"Sabtu 09.00-12.00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE doctors ID 4",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=doctors&id=4"
+        }
+      }
+    },
+    {
+      "name": "GET appointments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments"
+        }
+      }
+    },
+    {
+      "name": "GET appointments by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments&id=1"
+        }
+      }
+    },
+    {
+      "name": "POST appointments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_name\": \"Pasien Demo C\",\n  \"doctor_id\": 1,\n  \"service\": \"Konsultasi Umum\",\n  \"appointment_date\": \"2026-12-10\",\n  \"appointment_time\": \"09:00\",\n  \"status\": \"Menunggu\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PUT appointments ID 3",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments&id=3"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_name\": \"Pasien Demo C\",\n  \"doctor_id\": 1,\n  \"service\": \"Konsultasi Umum\",\n  \"appointment_date\": \"2026-12-11\",\n  \"appointment_time\": \"10:00\",\n  \"status\": \"Dikonfirmasi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH appointments ID 3",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments&id=3"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Dibatalkan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE appointments ID 3",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/?resource=appointments&id=3"
+        }
+      }
+    }
+  ]
+}
